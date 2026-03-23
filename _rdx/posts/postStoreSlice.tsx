@@ -1,6 +1,6 @@
 // import { Post } from "@/src/API";
-import type { Schema } from "@/amplify/data/resource";
-import { fetchPosts } from "@/aws/fetch-posts";
+// import type { Schema } from "@/amplify/data/resource";
+// import { fetchPosts } from "@/aws/fetch-posts";
 import {
   createEntityAdapter,
   createSelector,
