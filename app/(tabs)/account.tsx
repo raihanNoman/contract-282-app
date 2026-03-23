@@ -1,8 +1,8 @@
 import { Text, useThemeColor } from "@/components/Themed";
+import { SAFE_SCREEN_WIDTH, SCREEN } from "@/constants/Platform";
 import { Link, useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
 import {
-  Dimensions,
   Image,
   Pressable,
   RefreshControl,
@@ -14,7 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 // Responsive grid logic
 const numColumns = 3;
-const screenWidth = Dimensions.get("window").width;
+const screenWidth = SAFE_SCREEN_WIDTH;
 const itemSize = screenWidth / numColumns;
 
 // Dummy Data
@@ -97,6 +97,11 @@ export default function ProfileScreen() {
         ListHeaderComponent={renderHeader}
         ListEmptyComponent={<Text style={styles.emptyText}>No posts yet.</Text>}
         ListFooterComponent={<View style={{ height: 50 }} />}
+        contentContainerStyle={{
+          maxWidth: SAFE_SCREEN_WIDTH,
+          alignSelf: "center",
+          width: SCREEN.width,
+        }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

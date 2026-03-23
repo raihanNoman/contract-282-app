@@ -18,7 +18,7 @@ export const rFetchPostS3 = thunk(
     { postID, s3key }: Pick<AudioEntry, "postID" | "s3key">,
     { dispatch },
   ) {
-    const { url } = await getUrl({ path: s3key });
+    const { url } = { url: "" }; // await getUrl({ path: s3key });
     dispatch(addAudio({ postID, s3key, s3url: url.toString() }));
     console.log("💰💰💰 fetched s3url for:", postID);
   },

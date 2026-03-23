@@ -1,4 +1,5 @@
 import { Text } from "@/components/Themed";
+import { SAFE_SCREEN_WIDTH, SCREEN } from "@/constants/Platform";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import React, { useCallback } from "react";
@@ -32,7 +33,12 @@ export default function LedgerRecordScreen() {
     <SafeAreaView style={{ flex: 1 }}>
       <FlatList
         data={DUMMY_CONTRACTS}
-        contentContainerStyle={{ padding: 20 }}
+        contentContainerStyle={{
+          padding: 20,
+          maxWidth: SAFE_SCREEN_WIDTH,
+          alignSelf: "center",
+          width: SCREEN.width,
+        }}
         ListHeaderComponent={<Text style={styles.header}>Ledger</Text>}
         renderItem={({ item }) => (
           <Pressable

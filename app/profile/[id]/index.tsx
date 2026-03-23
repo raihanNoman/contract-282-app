@@ -1,9 +1,9 @@
 import { Text, useThemeColor } from "@/components/Themed";
+import { SAFE_SCREEN_WIDTH } from "@/constants/Platform";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
 import {
-  Dimensions,
   FlatList,
   Image,
   Pressable,
@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const { width } = Dimensions.get("window");
+const width = SAFE_SCREEN_WIDTH;
 const columnWidth = width / 3;
 
 export default function CreatorProfileScreen() {

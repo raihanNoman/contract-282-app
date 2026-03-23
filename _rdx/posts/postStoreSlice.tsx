@@ -14,29 +14,26 @@ import { RootState, thunk } from "../hooks";
 const rFetchPosts = thunk(
   "fetch-posts",
   async (_, { getState, dispatch, rejectWithValue }) => {
-    const nextToken = getState().postStore.nextToken;
-    const myProfile = getState().myProfile;
-
-    const res = await fetchPosts(nextToken);
-
-    if (!res?.data) {
-      //
-      return rejectWithValue("no posts from fetch posts");
-    }
-    const unBlockedData = res.data.filter(
-      (item) => !myProfile.User?.blockedIDs?.includes(item.id),
-    );
-
-    dispatch(addPostBatch(unBlockedData));
-    dispatch(setNextToken(res.newToken));
-
-    console.log("✅ graohQL fetched posts", unBlockedData.length);
-    return unBlockedData;
+    // const nextToken = getState().postStore.nextToken;
+    // const myProfile = getState().myProfile;
+    // const res = await fetchPosts(nextToken);
+    // if (!res?.data) {
+    //   //
+    //   return rejectWithValue("no posts from fetch posts");
+    // }
+    // const unBlockedData = res.data.filter(
+    //   (item) => !myProfile.User?.blockedIDs?.includes(item.id),
+    // );
+    // dispatch(addPostBatch(unBlockedData));
+    // dispatch(setNextToken(res.newToken));
+    // console.log("✅ graohQL fetched posts", unBlockedData.length);
+    // return unBlockedData;
   },
 );
 
 const postAdaptor = createEntityAdapter({
-  selectId: (item: Schema["Post"]["type"]) => item.id,
+  selectId: (item: { id: string }) => item.id,
+  // selectId: (item: Schema["Post"]["type"]) => item.id,
 });
 const postSelector = postAdaptor.getSelectors<RootState>(
   (state) => state.postStore,

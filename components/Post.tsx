@@ -1,9 +1,7 @@
 import { useAppDispatch, useAppSelector } from "@/_rdx/hooks";
-import { audioByID, rFetchPostS3 } from "@/_rdx/posts/audioStoreSlice";
+import { audioByID } from "@/_rdx/posts/audioStoreSlice";
 import { postByID } from "@/_rdx/posts/postStoreSlice";
-import { S3_ERR } from "@/constants/Errors";
 import { SAFE_SCREEN_WIDTH } from "@/constants/Platform";
-import { Alert } from "@/utils/Alert";
 import { Ionicons } from "@expo/vector-icons"; // Ensure you have expo/vector-icons
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { useEvent, useEventListener } from "expo";
@@ -43,15 +41,15 @@ export default function PostItem({
       if (index !== currentIndex) return;
       if (!post) return;
 
-      if (post.content && !audio) {
-        await dispatch(rFetchPostS3({ postID, s3key: post.content }))
-          .unwrap()
-          .catch((e) => {
-            if (e.message == S3_ERR.unAuthenticated.msg) {
-              Alert("Members only", "Only members can engage with posts");
-            }
-          });
-      }
+      // if (post.content && !audio) {
+      //   await dispatch(rFetchPostS3({ postID, s3key: post.content }))
+      //     .unwrap()
+      //     .catch((e) => {
+      //       if (e.message == S3_ERR.unAuthenticated.msg) {
+      //         Alert("Members only", "Only members can engage with posts");
+      //       }
+      //     });
+      // }
     }
     fetchResources();
   }, [postID, post, currentIndex]);
@@ -73,8 +71,8 @@ export default function PostItem({
       <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
         <Actions
           postID={postID}
-          userId={post?.userId}
-          userImg={post?.userImg}
+          // userId={post?.userId}
+          // userImg={post?.userImg}
         />
       </View>
     </View>
